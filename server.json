@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jhkmailx-glitch/kr-b2b-data-mcp",
+  "title": "KR B2B DATA — South Korea B2B & Logistics MCP",
+  "description": "South Korea B2B data MCP: KYB, K-Beauty compliance, port VTS, ICN flights & KICOX factories.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/jhkmailx-glitch/kr-b2b-data-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/kr_b2b_data",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=kr_b2b_data/korea-supplier-kyb-k-beauty-9-region-export-compliance,kr_b2b_data/korea-port-vessel-traffic-busan-incheon-live-vts-api,kr_b2b_data/incheon-airport-icn-live-air-cargo-flights-api,kr_b2b_data/korea-factory-manufacturer-registry-api-kicox-factoryon,kr_b2b_data/incheon-airport-icn-live-passenger-flights-api"
+    }
+  ]
+}
