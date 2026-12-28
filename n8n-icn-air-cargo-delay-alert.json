@@ -1,0 +1,130 @@
+{
+  "name": "Incheon Airport (ICN) Live Air Cargo Tracker & Delay Alert (KR B2B DATA)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-icn-cargo",
+      "name": "Every 2 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kr_b2b_data~incheon-airport-icn-live-air-cargo-flights-api/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-icn-cargo-call",
+      "name": "Fetch ICN Live Air Cargo (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nconst alerts = items.filter(f => {\n  const text = JSON.stringify(f).toLowerCase();\n  return text.includes('delay') || text.includes('cancel') || text.includes('지연') || text.includes('결항');\n});\n\nreturn [{\n  json: {\n    totalFlightsFetched: items.length,\n    alertCount: alerts.length,\n    checkedAtUtc: new Date().toISOString(),\n    sampleAlerts: alerts.slice(0, 10),\n    summaryText: alerts.length > 0\n      ? `[ICN Air Cargo Alert] ${alerts.length} delayed/cancelled cargo flights detected out of ${items.length} records.`\n      : `[ICN Air Cargo OK] ${items.length} live cargo flights checked — no delays/cancellations flagged.`\n  }\n}];"
+      },
+      "id": "filter-cargo-alerts",
+      "name": "Filter Delays & Build Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.ALERT_WEBHOOK_URL }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.summaryText, alertCount: $json.alertCount, totalFlightsFetched: $json.totalFlightsFetched, checkedAtUtc: $json.checkedAtUtc }) }}",
+        "options": {}
+      },
+      "id": "send-webhook-alert",
+      "name": "Send Slack / Teams / Discord Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1000,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every 2 Hours": {
+      "main": [
+        [
+          {
+            "node": "Fetch ICN Live Air Cargo (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch ICN Live Air Cargo (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Filter Delays & Build Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Delays & Build Summary": {
+      "main": [
+        [
+          {
+            "node": "Send Slack / Teams / Discord Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

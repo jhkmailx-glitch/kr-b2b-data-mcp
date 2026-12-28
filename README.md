@@ -1,6 +1,6 @@
 # KR B2B DATA — South Korea Real-Time B2B, Trade & Logistics MCP Servers (Apify)
 
-Official Model Context Protocol (MCP) tools and Pay-Per-Event APIs for **South Korea supply chain, supplier KYB, K-Beauty 9-region regulatory compliance, maritime port VTS, live Incheon Airport (ICN) air cargo & passenger flights, and KICOX industrial factory registry** — powered by official Korean government open data (`data.go.kr`, 100% commercial use allowed) and hosted on Apify Cloud.
+Official Model Context Protocol (MCP) tools, Pay-Per-Event APIs, and **free n8n workflow templates** for **South Korea supply chain, supplier KYB, K-Beauty 9-region regulatory compliance, maritime port VTS, live Incheon Airport (ICN) air cargo & passenger flights, and KICOX industrial factory registry** — powered by official Korean government open data (`data.go.kr`, 100% commercial use allowed) and hosted on Apify Cloud.
 
 ## Available Paid MCP / API Actors (5 Production Tools)
 
@@ -11,6 +11,15 @@ Official Model Context Protocol (MCP) tools and Pay-Per-Event APIs for **South K
 | 3 | **Incheon Airport (ICN) Live Air Cargo Flights API** | Incheon International Airport Live Cargo Flights (`15113461`, D-3 to D+6) | From `$2.10`–`$3.00` / 1,000 records | [Open on Apify](https://apify.com/kr_b2b_data/incheon-airport-icn-live-air-cargo-flights-api) |
 | 4 | **Korea Factory & Manufacturer Registry API (KICOX FactoryOn)** | Korea Industrial Complex Corp FactoryOn (`15087611`) | From `$2.10`–`$3.00` / 1,000 records | [Open on Apify](https://apify.com/kr_b2b_data/korea-factory-manufacturer-registry-api-kicox-factoryon) |
 | 5 | **Incheon Airport (ICN) Live Passenger Flights API** | Incheon International Airport Live Passenger Flights (`15112968`, D-3 to D+6) | From `$2.10`–`$3.00` / 1,000 records | [Open on Apify](https://apify.com/kr_b2b_data/incheon-airport-icn-live-passenger-flights-api) |
+
+## Free n8n Workflow Templates (1-Click Import)
+
+Import these ready-to-run JSON templates directly into **n8n** (`Workflows` → `Import from File` or `Import from URL`) and set your `APIFY_API_TOKEN` environment variable:
+
+| Template | Use Case | File |
+|---|---|---|
+| **ICN Live Air Cargo Delay Alert** | Polls Incheon Airport (ICN) live air cargo flights every 2 hours and posts delay/cancellation alerts to Slack, Teams, or Discord | [`n8n-icn-air-cargo-delay-alert.json`](./n8n-icn-air-cargo-delay-alert.json) |
+| **Korea Supplier KYB & K-Beauty Compliance** | Verifies South Korean supplier business registration (NTS) and screens cosmetic ingredients across 9 export regions (MFDS) | [`n8n-kbeauty-supplier-kyb-compliance.json`](./n8n-kbeauty-supplier-kyb-compliance.json) |
 
 ## Quick Connect via Apify MCP Server
 

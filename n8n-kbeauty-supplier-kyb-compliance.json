@@ -1,0 +1,92 @@
+{
+  "name": "Korea Supplier KYB & K-Beauty 9-Region Export Compliance Checker (KR B2B DATA)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-kyb",
+      "name": "When Clicking Test Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kr_b2b_data~korea-supplier-kyb-k-beauty-9-region-export-compliance/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.APIFY_API_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"businessNumbers\": [\"1208147521\"],\n  \"ingredients\": [\"Retinol\", \"Niacinamide\"],\n  \"targetRegions\": [\"EU\", \"Japan\", \"China\", \"ASEAN\", \"Canada\"]\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "apify-kyb-kbeauty-call",
+      "name": "Run Korea KYB & K-Beauty Check (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const results = $input.all().map(i => i.json);\nreturn [{\n  json: {\n    checkedAtUtc: new Date().toISOString(),\n    recordsReturned: results.length,\n    complianceReport: results\n  }\n}];"
+      },
+      "id": "format-kyb-report",
+      "name": "Format KYB & Compliance Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "When Clicking Test Workflow": {
+      "main": [
+        [
+          {
+            "node": "Run Korea KYB & K-Beauty Check (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Korea KYB & K-Beauty Check (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Format KYB & Compliance Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
