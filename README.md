@@ -2,6 +2,12 @@
 
 Official Model Context Protocol (MCP) tools, Pay-Per-Event APIs, and **free n8n workflow templates** for **South Korea supply chain, supplier KYB, K-Beauty 9-region regulatory compliance, maritime port VTS, live Incheon Airport (ICN) air cargo & passenger flights, and KICOX industrial factory registry** — powered by official Korean government open data (`data.go.kr`, 100% commercial use allowed) and hosted on Apify Cloud.
 
+## Live Directory Listings
+
+- **Official MCP Registry:** `io.github.jhkmailx-glitch/kr-b2b-data-mcp` (`v1.0.0`)
+- **Glama MCP Directory:** [KR B2B DATA — South Korea B2B & Logistics MCP](https://glama.ai/mcp/connectors/com.apify.mcp/kr-b2b-data-south-korea-b2b-and-logistics-mcp) (browse tools, check quality score, and test online)
+- **Apify Store Profile:** [KR B2B DATA on Apify](https://apify.com/kr_b2b_data)
+
 ## Available Paid MCP / API Actors (5 Production Tools)
 
 | # | Actor Name | Official Data Source (`data.go.kr`) | Pricing (Pay-Per-Event) | Apify Store |
@@ -92,7 +98,3 @@ claude mcp add kr-b2b-data "https://mcp.apify.com?tools=kr_b2b_data/korea-suppli
 
 - Every Actor is backed by official South Korean government open data APIs (`data.go.kr`) verified for **unrestricted commercial use**.
 - Hosted on Apify Cloud with structured JSON Input, Output, and Dataset schemas so AI agents and automation pipelines receive clean, typed records.
-
-## Publisher
-
-- **KR B2B DATA** (`kr_b2b_data`) — [Apify Store Profile](https://apify.com/kr_b2b_data)
