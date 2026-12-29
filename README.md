@@ -1,5 +1,5 @@
 # KR B2B DATA — South Korea Real-Time B2B, Trade & Logistics MCP Servers (Apify)
-
+Glama MCP Connector: https://glama.ai/mcp/connectors/io.github.jhkmailx-glitch/kr-b2b-data-mcp
 Official Model Context Protocol (MCP) tools, Pay-Per-Event APIs, and **free n8n workflow templates** for **South Korea supply chain, supplier KYB, K-Beauty 9-region regulatory compliance, maritime port VTS, live Incheon Airport (ICN) air cargo & passenger flights, and KICOX industrial factory registry** — powered by official Korean government open data (`data.go.kr`, 100% commercial use allowed) and hosted on Apify Cloud.
 
 ## Live Directory Listings
